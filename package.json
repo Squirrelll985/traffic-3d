@@ -1,0 +1,19 @@
+{
+  "name": "jiantang-traffic-sim",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "基于 Three.js 的涧塘立交桥路段交通流仿真与三维可视化系统",
+  "scripts": {
+    "start": "python tools/serve.py",
+    "test": "node --test tests/sim.test.mjs",
+    "experiment": "node tools/experiment.mjs output",
+    "experiment:full": "node tools/experiment_full.mjs output/experiment_full.json",
+    "figures": "python tools/make_figures.py",
+    "figures:thesis": "python tools/make_thesis_figures.py",
+    "network": "node tools/export_network.mjs output/network.json"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

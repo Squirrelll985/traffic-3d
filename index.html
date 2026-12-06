@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>涧塘立交桥 · 交通流仿真与三维可视化</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.js",
+          "three/addons/": "./vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <div id="scene"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <div class="eyebrow">JIANTANG INTERCHANGE · TRAFFIC LAB</div>
+          <h1>涧塘立交桥<span>交通流仿真</span></h1>
+          <p>西二环 × 岳麓大道 · 微观交通流与三维可视化</p>
+        </div>
+        <div class="top-status">
+          <div class="live"><i></i><span id="runState">仿真运行中</span></div>
+          <div class="clock"><span id="simClock">00:00</span><small>仿真时间</small></div>
+        </div>
+      </header>
+
+      <aside class="panel control-panel">
+        <div class="panel-head">
+          <span>场景控制</span>
+          <span class="tag">SCENARIO</span>
+        </div>
+
+        <div class="field">
+          <label>预设场景</label>
+          <div class="segmented" id="scenarioGroup">
+            <button class="active" data-scenario="base">基准</button>
+            <button data-scenario="peak">早高峰</button>
+            <button data-scenario="heavy">大流量</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label>需求强度</label><b id="demandValue">1.00×</b></div>
+          <input id="demandRange" type="range" min="0.65" max="1.45" step="0.05" value="1" />
+          <div class="range-scale"><span>0.65</span><span>1.45</span></div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label>西→北匝道流量</label><b id="rampValue">1 100 辆/h</b></div>
+          <input id="rampRange" type="range" min="300" max="1500" step="50" value="1100" />
+        </div>
+
+        <div class="field compact">
+          <label class="switch-row"><span>换道模型</span><input type="checkbox" id="laneToggle" checked /><i></i></label>
+          <label class="switch-row"><span>匝道让行</span><input type="checkbox" id="yieldToggle" checked /><i></i></label>
+          <label class="switch-row"><span>路名标注</span><input type="checkbox" id="labelToggle" checked /><i></i></label>
+        </div>
+
+        <div class="transport">
+          <button id="playBtn" class="primary"><span class="icon">❚❚</span><span id="playText">暂停</span></button>
+          <button id="resetBtn" class="ghost" title="重置仿真">重置</button>
+          <div class="speed" id="speedGroup">
+            <button class="active" data-speed="1">1×</button>
+            <button data-speed="2">2×</button>
+            <button data-speed="4">4×</button>
+          </div>
+        </div>
+
+        <button id="exportBtn" class="export">导出运行数据 CSV</button>
+      </aside>
+
+      <aside class="panel metric-panel">
+        <div class="panel-head">
+          <span>实时指标</span>
+          <span class="tag">LIVE</span>
+        </div>
+
+        <div class="hero-metric">
+          <div class="hero-value"><span id="avgSpeed">0.0</span><small>km/h</small></div>
+          <div class="hero-label">路网平均速度</div>
+          <div class="hero-trend" id="speedTrend">—</div>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric"><span>通过量</span><b id="flowValue">0</b><small>辆/h</small></div>
+          <div class="metric"><span>平均延误</span><b id="delayValue">0.0</b><small>s/辆</small></div>
+          <div class="metric"><span>排队长度</span><b id="queueValue">0</b><small>m</small></div>
+          <div class="metric"><span>在途车辆</span><b id="activeValue">0</b><small>辆</small></div>
+        </div>
+
+        <div class="chart-head"><span>平均速度时序</span><span>近 2 min</span></div>
+        <canvas id="speedChart" width="540" height="180"></canvas>
+
+        <div class="lane-status">
+          <div class="lane-status-head"><span>西二环北行</span><span id="densityValue">0 辆/km·车道</span></div>
+          <div class="bars" id="densityBars">
+            <i style="height: 18%"></i><i style="height: 28%"></i><i style="height: 36%"></i><i style="height: 52%"></i>
+            <i style="height: 44%"></i><i style="height: 31%"></i><i style="height: 22%"></i><i style="height: 16%"></i>
+          </div>
+        </div>
+      </aside>
+
+      <div class="legend">
+        <span class="legend-title">车速</span>
+        <div class="gradient"></div>
+        <div class="legend-labels"><span>0</span><span>30</span><span>60</span><span>90 km/h</span></div>
+        <div class="legend-note">车辆颜色仅表示瞬时速度</div>
+      </div>
+
+      <div class="viewbar">
+        <div class="view-buttons" id="viewGroup">
+          <button class="active" data-view="overview">全景</button>
+          <button data-view="top">俯视</button>
+          <button data-view="ramp">匝道</button>
+          <button data-view="bridge">桥下</button>
+        </div>
+        <div class="scalebar"><i></i><span>50 m</span></div>
+      </div>
+
+      <div class="footer-note">
+        <span>IDM 跟驰 · MOBIL 换道 · 匝道间隙接受</span>
+        <span id="fpsValue">60 FPS</span>
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="loading-inner">
+          <div class="loading-mark">JT</div>
+          <p>正在构建路网与车辆...</p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
