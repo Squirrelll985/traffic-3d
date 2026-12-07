@@ -16,13 +16,10 @@
   </head>
   <body>
     <div id="app">
-      <div id="scene"></div>
-
       <header class="topbar">
         <div class="brand">
-          <div class="eyebrow">JIANTANG INTERCHANGE · TRAFFIC LAB</div>
-          <h1>涧塘立交桥<span>交通流仿真</span></h1>
-          <p>西二环 × 岳麓大道 · 微观交通流与三维可视化</p>
+          <h1>涧塘立交桥</h1>
+          <p>西二环 × 岳麓大道 · 交通流仿真</p>
         </div>
         <div class="top-status">
           <div class="live"><i></i><span id="runState">仿真运行中</span></div>
@@ -30,15 +27,34 @@
         </div>
       </header>
 
-      <aside class="panel control-panel">
+      <section class="road-stage" aria-label="三维交通视图">
+        <div class="road-stage-head"><h2>路网视图</h2><span>拖动旋转 · 滚轮缩放</span></div>
+        <div id="scene"></div>
+      <div class="legend">
+        <span class="legend-title">车速</span>
+        <div class="gradient"></div>
+        <div class="legend-labels"><span>0</span><span>30</span><span>60</span><span>90 km/h</span></div>
+
+      </div>
+
+      <div class="viewbar">
+        <div class="view-buttons" id="viewGroup" role="group" aria-label="三维观察视角">
+          <button class="active" data-view="overview">全景</button>
+          <button data-view="top">俯视</button>
+          <button data-view="ramp">匝道</button>
+          <button data-view="bridge">桥下</button>
+        </div>
+      </div>
+
+      </section>
+      <aside class="panel control-panel" aria-label="仿真控制">
         <div class="panel-head">
-          <span>场景控制</span>
-          <span class="tag">SCENARIO</span>
+          <h2>仿真控制</h2>
         </div>
 
         <div class="field">
-          <label>预设场景</label>
-          <div class="segmented" id="scenarioGroup">
+          <label id="scenarioLabel">预设场景</label>
+          <div class="segmented" id="scenarioGroup" role="group" aria-labelledby="scenarioLabel">
             <button class="active" data-scenario="base">基准</button>
             <button data-scenario="peak">早高峰</button>
             <button data-scenario="heavy">大流量</button>
@@ -46,13 +62,13 @@
         </div>
 
         <div class="field">
-          <div class="label-row"><label>需求强度</label><b id="demandValue">1.00×</b></div>
+          <div class="label-row"><label for="demandRange">需求强度</label><b id="demandValue">1.00×</b></div>
           <input id="demandRange" type="range" min="0.65" max="1.45" step="0.05" value="1" />
           <div class="range-scale"><span>0.65</span><span>1.45</span></div>
         </div>
 
         <div class="field">
-          <div class="label-row"><label>西→北匝道流量</label><b id="rampValue">1 100 辆/h</b></div>
+          <div class="label-row"><label for="rampRange">西→北匝道流量</label><b id="rampValue">1 100 辆/h</b></div>
           <input id="rampRange" type="range" min="300" max="1500" step="50" value="1100" />
         </div>
 
@@ -75,10 +91,9 @@
         <button id="exportBtn" class="export">导出运行数据 CSV</button>
       </aside>
 
-      <aside class="panel metric-panel">
+      <aside class="panel metric-panel" aria-label="路网指标">
         <div class="panel-head">
-          <span>实时指标</span>
-          <span class="tag">LIVE</span>
+          <h2>路网指标</h2>
         </div>
 
         <div class="hero-metric">
@@ -95,7 +110,7 @@
         </div>
 
         <div class="chart-head"><span>平均速度时序</span><span>近 2 min</span></div>
-        <canvas id="speedChart" width="540" height="180"></canvas>
+        <canvas id="speedChart" width="540" height="180" aria-label="过去两分钟路网平均速度曲线"></canvas>
 
         <div class="lane-status">
           <div class="lane-status-head"><span>西二环北行</span><span id="densityValue">0 辆/km·车道</span></div>
@@ -105,23 +120,6 @@
           </div>
         </div>
       </aside>
-
-      <div class="legend">
-        <span class="legend-title">车速</span>
-        <div class="gradient"></div>
-        <div class="legend-labels"><span>0</span><span>30</span><span>60</span><span>90 km/h</span></div>
-        <div class="legend-note">车辆颜色仅表示瞬时速度</div>
-      </div>
-
-      <div class="viewbar">
-        <div class="view-buttons" id="viewGroup">
-          <button class="active" data-view="overview">全景</button>
-          <button data-view="top">俯视</button>
-          <button data-view="ramp">匝道</button>
-          <button data-view="bridge">桥下</button>
-        </div>
-        <div class="scalebar"><i></i><span>50 m</span></div>
-      </div>
 
       <div class="footer-note">
         <span>IDM 跟驰 · MOBIL 换道 · 匝道间隙接受</span>

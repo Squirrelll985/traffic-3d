@@ -715,3 +715,55 @@ input[type="range"]::-webkit-slider-thumb {
     font-size: 24px;
   }
 }
+
+/* Framed simulation workspace */
+html, body { height: auto; min-height: 100%; overflow: auto; }
+#app {
+  --panel: #151f2b;
+  --panel-border: #344456;
+  --accent: #61e0c4;
+  min-height: 100svh;
+  height: auto;
+  background: #101821;
+  padding: 18px clamp(12px, 2vw, 30px) 10px;
+  display: grid;
+  grid-template: "head head head" auto "controls view metrics" minmax(580px, 1fr) "foot foot foot" auto / minmax(212px, .87fr) minmax(0, 2.7fr) minmax(220px, .92fr);
+  gap: 13px;
+}
+#app > .topbar { position: static; grid-area: head; align-items: center; padding: 3px 0 11px; border-bottom: 1px solid #354454; pointer-events: auto; }
+#app .brand h1 { font-family: inherit; font-size: clamp(23px, 2.4vw, 36px); letter-spacing: -.04em; text-shadow: none; margin: 0 0 4px; }
+#app .brand p { color: #bacbd5; font-size: 12px; letter-spacing: 0; text-shadow: none; }
+#app .top-status { gap: 13px; }
+#app .clock { font-family: ui-monospace, Consolas, monospace; }
+#app .clock span { font-size: 24px; }
+#app .live { border-color: #426759; border-radius: 4px; background: #162a2c; }
+#app .live i { animation: none; box-shadow: none; }
+#app > .panel { position: static; min-width: 0; width: auto; align-self: stretch; border-radius: 6px; box-shadow: none; backdrop-filter: none; padding: 14px; }
+#app > .panel::before { display: none; }
+#app > .control-panel { grid-area: controls; }
+#app > .metric-panel { grid-area: metrics; }
+#app .panel-head h2, .road-stage-head h2 { font: 750 14px/1.4 "Microsoft YaHei", sans-serif; letter-spacing: 0; margin: 0; }
+#app .metric-panel #speedChart { width: 100%; }
+.road-stage { position: relative; grid-area: view; min-width: 0; border: 1px solid #344456; border-radius: 6px; overflow: hidden; background: #162029; }
+.road-stage-head { position: absolute; inset: 0 0 auto; z-index: 2; height: 43px; padding: 9px 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid #344456; background: #151f2b; }
+.road-stage-head span { color: #aac0cc; font-size: 10px; }
+#app #scene { inset: 43px 0 0; }
+#app .viewbar { bottom: 13px; left: 50%; z-index: 3; }
+#app .view-buttons { padding: 4px; border-radius: 5px; border-color: #68878b; background: #111e27; white-space: nowrap; }
+#app .view-buttons button.active { background: #61e0c4; color: #142e2a; font-weight: 750; }
+#app .legend { z-index: 2; left: 10px; bottom: 64px; width: min(140px, 40%); padding: 7px 10px; border-radius: 4px; background: #111f28; }
+#app .legend-title { font-size: 9px; }
+#app .legend-labels { color: #c3d4d7; }
+#app .footer-note { position: static; grid-area: foot; justify-content: space-between; color: #b0bdc7; }
+#app button:focus-visible, #app input:focus-visible { outline: 2px solid #8cf8d9; outline-offset: 2px; }
+@media (max-width: 990px) {
+  #app { grid-template: "head head" auto "view view" minmax(470px, 64vh) "controls metrics" auto "foot foot" auto / repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 550px) {
+  #app { grid-template: "head" auto "view" 415px "controls" auto "metrics" auto "foot" auto / minmax(0, 1fr); gap: 10px; }
+  #app .top-status { gap: 7px; }
+  #app .clock span { font-size: 17px; }
+  #app .live { font-size: 8px; padding: 5px; gap: 4px; }
+  #app .legend { bottom: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { #app * { scroll-behavior: auto; } }

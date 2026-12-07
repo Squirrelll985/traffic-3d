@@ -4,23 +4,41 @@
 
 ## 系统截图
 
-**三维路网仿真与实时指标**
+**路网视图与测量指标**
 
-![三维路网仿真与实时指标](docs/screenshots/simulation.jpg)
+同一工作区查看三维车辆状态、平均速度、延误、通过量和排队长度。
 
-### 更多运行界面
+![路网视图与测量指标](docs/screenshots/workspace-overview.webp)
 
-**早高峰工况 · 路网俯视**
+**俯视道路与车道**
 
-![早高峰工况 · 路网俯视](docs/screenshots/peak-top.jpg)
+切换到俯视角度，观察路口连接与车道流向。
 
-**大流量工况 · 匝道视角**
+![俯视道路与车道](docs/screenshots/workspace-top.webp)
 
-![大流量工况 · 匝道视角](docs/screenshots/heavy-ramp.jpg)
+**匝道合流近景**
 
-**立交桥底视角和运行指标**
+从匝道视角检查并入点及来车间距。
 
-![立交桥底视角和运行指标](docs/screenshots/under-bridge.jpg)
+![匝道合流近景](docs/screenshots/workspace-ramp.webp)
+
+**桥下视角**
+
+从下层道路观察不同标高处的车辆。
+
+![桥下视角](docs/screenshots/workspace-bridge.webp)
+
+**早高峰需求预设**
+
+选择早高峰可调整总需求和匝道流量，点击继续后按新参数运行。
+
+![早高峰需求预设](docs/screenshots/workspace-peak.webp)
+
+**手机端仿真**
+
+窄屏先呈现三维路网，下滑调节参数和查看指标。
+
+![手机端仿真](docs/screenshots/workspace-mobile.webp)
 
 ## 本地运行
 
